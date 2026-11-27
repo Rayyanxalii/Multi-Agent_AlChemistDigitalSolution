@@ -1,6 +1,9 @@
 # Secrets
 .env
 
+# Private task brief / assistant instructions (kept local only)
+CLAUDE.md
+
 # Python
 __pycache__/
 *.pyc
