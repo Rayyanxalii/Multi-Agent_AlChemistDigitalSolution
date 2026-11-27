@@ -1,0 +1,16 @@
+# Web server / API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+
+# Settings from .env
+python-dotenv==1.2.4
+
+# Data validation + JSON schema enforcement for agent outputs
+pydantic==2.14.4
+
+# Multi-agent pipeline (graph of agents) + Groq LLM connector
+langgraph==1.2.24
+langchain-groq==1.2.1
+
+# Database
+supabase==2.34.1
