@@ -69,10 +69,10 @@ class FAQItem(BaseModel):
 
 class SEOOutline(BaseModel):
     h1: str
-    # The brief's hard limits, enforced here so a too-long reply is rejected
-    # and the LLM is asked to fix it.
-    meta_title: str = Field(max_length=60)
-    meta_description: str = Field(min_length=70, max_length=155)
+    # The brief says "under 60" and "under 155" characters, read strictly as
+    # less-than. Enforced here so a too-long reply is rejected and fixed.
+    meta_title: str = Field(max_length=59)
+    meta_description: str = Field(min_length=70, max_length=154)
     url_slug: str
     sections: list[OutlineSection] = Field(min_length=4, max_length=10)
     faq: list[FAQItem] = Field(min_length=3, max_length=6)

@@ -13,8 +13,8 @@ Build a reader-first outline from the research brief. You plan structure only; y
 
 Rules:
 - h1: compelling, specific, contains the primary keyword naturally.
-- meta_title: AT MOST 60 characters; aim for about 50. Primary keyword near the start. No clickbait.
-- meta_description: one or two short sentences, between 120 and 155 characters; aim for about 135 (roughly 20 words). Include the primary keyword and a clear reader benefit.
+- meta_title: UNDER 60 characters (59 at most); aim for about 50. Primary keyword near the start. No clickbait.
+- meta_description: one or two short sentences, between 120 and 154 characters (under 155); aim for about 135 (roughly 20 words). Include the primary keyword and a clear reader benefit.
 - url_slug: lowercase, hyphen-separated, 3-6 words, contains the primary keyword.
 - sections: 5-8 H2 sections in a logical order that answers the reader's question step by step.
   The first H2 should deliver value immediately (no generic "Introduction" heading).

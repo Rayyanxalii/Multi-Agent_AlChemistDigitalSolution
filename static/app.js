@@ -573,9 +573,10 @@ function drawResearchTab(body) {
     </div>`;
 }
 
-function lengthBadge(length, max) {
-  const ok = length <= max;
-  return `<span class="text-xs ${ok ? "text-emerald-600" : "text-rose-600"}">${length}/${max} chars</span>`;
+function lengthBadge(length, limit) {
+  // The brief says "under" the limit, so the limit itself is too long.
+  const ok = length < limit;
+  return `<span class="text-xs ${ok ? "text-emerald-600" : "text-rose-600"}">${length} chars (under ${limit})</span>`;
 }
 
 function drawSeoTab(body) {

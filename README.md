@@ -45,7 +45,7 @@ flowchart TD
 | # | Agent | Input | Output (Pydantic-validated) | Tools |
 |---|---|---|---|---|
 | 1 | **Topic & SERP Intent Researcher** | Topic, optional keyword, audience, tone, reference URLs | `ResearchBrief`: search intent (Informational / Commercial / News Analysis) with reasoning, primary + secondary keywords, key facts with sources, angles, pain points, content gaps, claims to avoid | URL fetcher (downloads reference pages as plain text; blocks private/internal addresses, also after redirects) |
-| 2 | **SEO & Narrative Outliner** | Research brief | `SEOOutline`: H1, 4-10 H2 sections with H3s and key points, meta title (≤60 chars), meta description (≤155 chars), URL slug, FAQ questions | – |
+| 2 | **SEO & Narrative Outliner** | Research brief | `SEOOutline`: H1, 4-10 H2 sections with H3s and key points, meta title (under 60 chars), meta description (under 155 chars), URL slug, FAQ questions | – |
 | 3 | **Long-Form Editorial Writer** | Brief + outline (+ critique and previous draft on revision) | `ArticleDraft`: Markdown article and a summary in English, Roman Urdu or bilingual mode | – |
 | 4 | **Editorial Quality & SEO Critic** | Brief, outline, draft, measured metrics | `Critique`: rubric scores, issues, unsupported claims, revision instructions | Text metrics (word count, Flesch reading ease, keyword placement and density, AI-cliché detection) |
 
@@ -90,8 +90,8 @@ scripts/check_db.py    database connection check
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Rayyanxalii/Multi-Agent-SEO-Content-Engine_AlchemistDigitalSolution.git
-cd Multi-Agent-SEO-Content-Engine_AlchemistDigitalSolution
+git clone https://github.com/Rayyanxalii/Multi-Agent_AlChemistDigitalSolution.git
+cd Multi-Agent_AlChemistDigitalSolution
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
