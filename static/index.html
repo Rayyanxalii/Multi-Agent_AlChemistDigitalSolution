@@ -25,6 +25,9 @@
     .prose-article table { border-collapse: collapse; margin: 0 0 1rem; width: 100%; font-size: 0.95rem; }
     .prose-article th, .prose-article td { border: 1px solid #e4e4e7; padding: 0.4rem 0.6rem; text-align: left; }
     .prose-article strong { color: #18181b; }
+    /* Tailwind v4 no longer gives buttons a pointer cursor, so clickable
+       buttons showed the plain arrow. Restore the hand cursor for all of them. */
+    button:not(:disabled), select { cursor: pointer; }
     .spin { animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -48,7 +51,8 @@
     <main id="view" class="flex-1 overflow-y-auto"></main>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 hidden max-w-sm rounded-lg px-4 py-3 text-sm shadow-lg"></div>
+  <!-- Notification; a real button so clicking it closes it straight away. -->
+  <button id="toast" type="button" title="Click to close" class="hidden"></button>
 
   <script src="/static/app.js"></script>
 </body>

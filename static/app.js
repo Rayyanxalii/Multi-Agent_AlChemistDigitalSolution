@@ -68,12 +68,18 @@ function statusClass(status) {
 
 function toast(message, kind = "error") {
   const el = document.getElementById("toast");
-  el.textContent = message;
-  el.className = `fixed bottom-5 right-5 max-w-sm rounded-lg px-4 py-3 text-sm shadow-lg ${
-    kind === "error" ? "bg-rose-600 text-white" : "bg-zinc-900 text-white"
+  el.innerHTML = `<span>${esc(message)}</span><span aria-hidden="true" class="text-base leading-none opacity-70">×</span>`;
+  el.setAttribute("aria-label", `${message}. Click to close`);
+  el.className = `fixed bottom-5 right-5 max-w-sm flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-left shadow-lg cursor-pointer transition ${
+    kind === "error" ? "bg-rose-600 text-white hover:bg-rose-700" : "bg-zinc-900 text-white hover:bg-zinc-700"
   }`;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.add("hidden"), 4000);
+  toast.timer = setTimeout(hideToast, 4000);
+}
+
+function hideToast() {
+  clearTimeout(toast.timer);
+  document.getElementById("toast").classList.add("hidden");
 }
 
 function errorDetail(body, fallback) {
@@ -755,6 +761,7 @@ ${html}
 // ---------- start ----------
 
 window.addEventListener("hashchange", route);
+document.getElementById("toast").addEventListener("click", hideToast);
 window.addEventListener("beforeunload", (event) => {
   if (editor.dirty || (run && run.status === "running")) event.preventDefault();
 });

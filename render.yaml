@@ -1,0 +1,24 @@
+# Render Blueprint: Render reads this file and creates the web service.
+# Dashboard > New > Blueprint > pick this repo. Secrets are entered in the
+# dashboard ("sync: false"), never stored here.
+services:
+  - type: web
+    name: multi-agent-seo-content-engine
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
