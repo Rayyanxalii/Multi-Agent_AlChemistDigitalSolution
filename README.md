@@ -2,7 +2,7 @@
 
 A production-style content pipeline where four specialised AI agents research, outline, write and critique long-form SEO articles, with a self-correction loop, full telemetry in Supabase (PostgreSQL), and a distraction-free editorial dashboard.
 
-**Live demo:** _coming soon_ <!-- TODO: add Render URL -->
+**Live demo:** https://multi-agent-seo-content-engine.onrender.com (free plan: the first visit after 15 idle minutes takes about a minute to wake up)
 
 **Stack:** Python 3.14 · FastAPI · LangGraph · Groq (openai/gpt-oss-120b) · Pydantic · Supabase (PostgreSQL) · Tailwind CSS
 
@@ -216,8 +216,10 @@ Latency includes waiting on Groq's free-tier rate limit (HTTP 429 back-off), whi
 
 ## Deployment (Render)
 
-1. New **Web Service** → connect this repository.
-2. Build command: `pip install -r requirements.txt`
-3. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Environment variables: `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_REASONING_EFFORT`, `SUPABASE_URL`, `SUPABASE_KEY`, `PYTHON_VERSION=3.14.0`
-5. Health check path: `/api/health`
+The repo includes a Render Blueprint ([`render.yaml`](render.yaml)):
+
+1. Render dashboard → **New → Blueprint** → select this repository.
+2. Enter the three secrets when prompted: `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`.
+3. Deploy. Render installs `requirements.txt`, starts `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and checks `/api/health`.
+
+Why Render: one service hosts both the Studio and the API, and a generation streams for 1-3 minutes. Serverless platforms cut long requests off (Netlify after 10-26 s; Vercel at its function duration limit). On the free plan the service sleeps after 15 minutes idle, so the first visit after a pause takes about a minute to wake up.
