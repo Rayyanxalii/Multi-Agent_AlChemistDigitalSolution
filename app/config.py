@@ -15,7 +15,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Groq retires models from time to time, so the model is configurable via .env.
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+# gpt-oss models "think" before answering; "low" keeps that fast and cheap.
+# Use "none" for models that don't support reasoning effort.
+DEFAULT_REASONING_EFFORT = "low"
 
 
 class ConfigError(Exception):
@@ -26,6 +29,7 @@ class ConfigError(Exception):
 class Settings:
     groq_api_key: str
     groq_model: str
+    groq_reasoning_effort: str
     supabase_url: str
     supabase_key: str
     # Fixed by the task brief: below 80 triggers exactly one revision pass.
@@ -50,6 +54,8 @@ def get_settings() -> Settings:
     return Settings(
         groq_api_key=_require("GROQ_API_KEY"),
         groq_model=os.getenv("GROQ_MODEL", "").strip() or DEFAULT_GROQ_MODEL,
+        groq_reasoning_effort=os.getenv("GROQ_REASONING_EFFORT", "").strip().lower()
+        or DEFAULT_REASONING_EFFORT,
         supabase_url=_require("SUPABASE_URL"),
         supabase_key=_require("SUPABASE_KEY"),
     )

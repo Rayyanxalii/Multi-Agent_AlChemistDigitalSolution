@@ -14,3 +14,7 @@ langchain-groq==1.2.1
 
 # Database
 supabase==2.34.1
+
+# Downloading reference URLs (Researcher tool); already a dependency of the
+# libraries above, pinned here because our code imports it directly.
+httpx==0.28.1

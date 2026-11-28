@@ -1,8 +1,10 @@
 # Secrets
 .env
 
-# Private task brief / assistant instructions (kept local only)
+# Private task brief, assistant instructions and personal notes (kept local only)
 CLAUDE.md
+project.md
+decision.md
 
 # Python
 __pycache__/

@@ -44,9 +44,12 @@ def _run(query, action: str) -> list[dict[str, Any]]:
 
 # ---------- articles ----------
 
-def create_article(topic: str, target_keyword: str) -> dict[str, Any]:
+def create_article(topic: str, target_keyword: str, **extra_fields: Any) -> dict[str, Any]:
+    """extra_fields: optional columns known at start (audience, tone, summary_mode)."""
     rows = _run(
-        get_client().table(ARTICLES).insert({"topic": topic, "target_keyword": target_keyword}),
+        get_client()
+        .table(ARTICLES)
+        .insert({"topic": topic, "target_keyword": target_keyword, **extra_fields}),
         "create article",
     )
     return rows[0]

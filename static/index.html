@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Studio · Multi-Agent SEO Content Engine</title>
+  <!-- No build step: Tailwind, Markdown rendering and HTML sanitising load from a CDN (see decision.md). -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <style>
+    /* Readable article typography for the Markdown preview. */
+    .prose-article { color: #27272a; line-height: 1.75; font-size: 1.0625rem; }
+    .prose-article h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; margin: 0 0 1.25rem; color: #18181b; }
+    .prose-article h2 { font-size: 1.45rem; font-weight: 650; margin: 2.25rem 0 0.75rem; color: #18181b; }
+    .prose-article h3 { font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: #18181b; }
+    .prose-article p { margin: 0 0 1rem; }
+    .prose-article ul, .prose-article ol { margin: 0 0 1rem 1.5rem; }
+    .prose-article ul { list-style: disc; }
+    .prose-article ol { list-style: decimal; }
+    .prose-article li { margin: 0.25rem 0; }
+    .prose-article a { color: #4f46e5; text-decoration: underline; }
+    .prose-article blockquote { border-left: 3px solid #d4d4d8; padding-left: 1rem; color: #52525b; margin: 0 0 1rem; }
+    .prose-article code { background: #f4f4f5; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.9em; }
+    .prose-article table { border-collapse: collapse; margin: 0 0 1rem; width: 100%; font-size: 0.95rem; }
+    .prose-article th, .prose-article td { border: 1px solid #e4e4e7; padding: 0.4rem 0.6rem; text-align: left; }
+    .prose-article strong { color: #18181b; }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 antialiased">
+  <div class="flex h-screen overflow-hidden">
+    <!-- Sidebar: new article + history -->
+    <aside class="w-72 shrink-0 border-r border-zinc-200 bg-white flex flex-col">
+      <div class="px-5 pt-5 pb-4 border-b border-zinc-100">
+        <div class="text-[15px] font-semibold tracking-tight">Editorial Studio</div>
+        <div class="text-xs text-zinc-500 mt-0.5">Multi-agent SEO content engine</div>
+        <a href="#/new" class="mt-4 flex items-center justify-center gap-2 rounded-lg bg-zinc-900 text-white text-sm font-medium py-2 hover:bg-zinc-700 transition">
+          <span class="text-base leading-none">+</span> New article
+        </a>
+      </div>
+      <div class="px-5 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Articles</div>
+      <nav id="article-list" class="flex-1 overflow-y-auto px-3 pb-4 space-y-1"></nav>
+    </aside>
+
+    <!-- Main view, filled by app.js based on the URL hash -->
+    <main id="view" class="flex-1 overflow-y-auto"></main>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 hidden max-w-sm rounded-lg px-4 py-3 text-sm shadow-lg"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
